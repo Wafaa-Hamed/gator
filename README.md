@@ -1,68 +1,137 @@
-# Gator CLI
+# Gator - RSS Feed Aggregator CLI
 
-Gator is a command-line tool that allows you to manage and browse RSS feeds directly from your terminal. It lets you register users, add feeds, follow them, and view posts in a simple and efficient way.
+Gator is a command-line application that allows users to follow RSS feeds, aggregate posts, and browse the latest articles directly from the terminal.
 
-## 🚀 Requirements
+---
 
-- Node.js (version 18+ or 22 recommended)
-- npm
-- PostgreSQL database
+## Requirements
 
-## ⚙️ Setup
+Make sure you have the following installed:
 
-Clone the repository:
+* Node.js (v18 or later)
+* npm
+* PostgreSQL
+
+---
+
+## Setup
+
+1. Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/gator.git
+git clone https://github.com/Wafaa-Hamed/learn-cicd-typescript-starter
 cd gator
+```
 
-``Install dependencies:
+2. Install dependencies:
+
+```bash
 npm install
+```
 
-``Create a .env file in the root directory:
-DB_URL=your_database_connection_string
+3. Set up your database and environment variables.
 
-``Running the App
-npm run start
+4. Run database migrations (if applicable).
 
-``Development mode:
-npm run dev
+---
 
-``Features
-Register users
-Add RSS feeds
-Follow feeds
-Browse posts
+##  User Commands
 
-``Example Commands
-Register a user:
-gator register "your_name"
+### Register a new user
 
-Add a feed:
-gator addfeed "Feed Name" "https://example.com/rss"
+```bash
+npm run start register <username>
+```
 
-Follow a feed:
-gator follow "Feed Name"
+### Login
 
-Browse posts:
-gator browse
+```bash
+npm run start login <username>
+```
 
-``Development
-Run tests:
-npm run test
+### List users
 
-Format code:
-npm run format:write
+```bash
+npm run start users
+```
 
-``Lint code:
+---
 
-npm run lint
-Tech Stack
-TypeScript
-Node.js
-PostgreSQL
-ESLint
-Prettier
+## Feed Commands
 
-``Repository
-https://github.com/Wafaa-Hamed/learn-cicd-typescript-starter
+### Add a new feed
+
+```bash
+npm run start addfeed "<name>" <url>
+```
+
+### Follow a feed
+
+```bash
+npm run start follow <feed_url>
+```
+
+### Unfollow a feed
+
+```bash
+npm run start unfollow <feed_url>
+```
+
+### List followed feeds
+
+```bash
+npm run start following
+```
+
+---
+
+##  Aggregation
+
+Fetch posts from feeds periodically:
+
+```bash
+npm run start agg 30s
+```
+
+---
+
+##  Browse Posts
+
+View latest posts from followed feeds:
+
+```bash
+npm run start browse
+```
+
+Or with limit:
+
+```bash
+npm run start browse 5
+```
+
+---
+
+## Features
+
+* User authentication
+* Follow/unfollow feeds
+* Background feed aggregation
+* Store posts in database
+* Browse latest posts via CLI
+
+---
+
+##Tech Stack
+
+* TypeScript
+* Node.js
+* PostgreSQL
+* Drizzle ORM
+
+---
+
+## Notes
+
+* Make sure PostgreSQL is running before starting the app.
+* Duplicate posts are ignored automatically.
+
