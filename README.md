@@ -19,7 +19,7 @@ Make sure you have the following installed:
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/Wafaa-Hamed/learn-cicd-typescript-starter
+git clone https://github.com/Wafaa-Hamed/gator
 cd gator
 ```
 
